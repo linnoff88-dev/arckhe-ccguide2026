@@ -9,7 +9,7 @@ Portuguese-language educational course about **Claude Code** (Anthropic CLI). Tr
 ## Project Structure
 
 ```
-ccguide2026/
+arckhe-ccguide2026/
 ê¢âÅê¢ââ¬ê¢ââ¬ doc/              # Course content and documentation
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ guia2026.md                     # Video transcript with prompts/hacks
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ Claude_Code_Deep_Dive_PT-BR.md  # Portuguese summary guide

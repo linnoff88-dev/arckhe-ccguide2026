@@ -9,7 +9,7 @@ This is a Portuguese-language educational course project about **Claude Code** (
 ## Project Structure
 
 ```
-ccguide2026/
+arckhe-ccguide2026/
 ê¢âÅê¢ââ¬ê¢ââ¬ doc/           # Main documentation and course content
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ guia2026.md                    # Video timestamps and transcript
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ Claude_Code_Deep_Dive_PT-BR.md # Portuguese deep-dive guide
