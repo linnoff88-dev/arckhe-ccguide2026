@@ -125,7 +125,7 @@ curso/
 
 ### Checklist de PêÂ¡gina (ref/CHECKLIST_REVISAO.md)
 
-- [ ] ARCKHê AI link com `text-sky-400` ao lado do logo
+- [ ] ARCKHÉ AI link com `text-sky-400` ao lado do logo
 - [ ] Light mode CSS override block em `<style>`
 - [ ] Theme toggle funcionando
 - [ ] BotêÂµes alinhados êÂ  esquerda (`justify-start`)

@@ -38,7 +38,7 @@ When creating course pages, consult these in order:
 1. **Buttons always LEFT-aligned**: Use `justify-start`, never `justify-center`
 2. **Topic numbers in circles**: Never use arrows (ê¢âÂ¶), always circular number badges
 3. **Three sections per topic**: Each expandable topic must have "O que êÂ©", "Por que aprender", "Conceitos-chave"
-4. **ARCKHê AI link**: Required on all pages with `text-sky-400`
+4. **ARCKHÉ AI link**: Required on all pages with `text-sky-400`
 5. **Light mode CSS**: Required override block in every page
 6. **Module titles**: Use `text-2xl font-bold`
 

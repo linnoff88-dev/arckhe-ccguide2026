@@ -84,7 +84,7 @@ This project uses **BMad Method v6** - an AI-driven agile development framework.
 | Module titles | `text-2xl font-bold` | Smaller sizes |
 
 **Required on ALL pages:**
-- ARCKHê AI link with `text-sky-400` next to logo
+- ARCKHÉ AI link with `text-sky-400` next to logo
 - Light mode CSS override block in `<style>`
 - Theme toggle functionality
 
