@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulo 3.3: MCP | Claude Code 2026</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulo 3.3: MCP | Claude Code 2026</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -16,263 +39,10 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- NAVIGATION -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">ðŸ¤–</span>
-            <span class="font-bold text-lg hidden sm:inline">Claude Code 2026</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors">
-            <span class="sm:hidden">T1</span>
-            <span class="hidden sm:inline">Fundamentos</span>
-          </a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors">
-            <span class="sm:hidden">T2</span>
-            <span class="hidden sm:inline">Comandos</span>
-          </a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10">
-            <span class="sm:hidden">T3</span>
-            <span class="hidden sm:inline">Avancado</span>
-          </a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-purple-400">Inicio</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-purple-400">Trilha 3</a>
-      <span>/</span>
-      <span class="text-purple-400">Modulo 3.3</span>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">
-        MODULO 3.3
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">ðŸ”Œ MCP: Model Context Protocol</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">
-        MCP permite que Claude se conecte a fontes de dados externas como bancos de dados, APIs e servicos.
-        Expanda as capacidades do Claude Code muito alem do sistema de arquivos local.
-      </p>
-
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-purple-400">6</div>
-          <div class="text-xs text-neutral-400">Topicos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-purple-400">50</div>
-          <div class="text-xs text-neutral-400">Minutos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-purple-400">Avancado</div>
-          <div class="text-xs text-neutral-400">Nivel</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-purple-400">Pratico</div>
-          <div class="text-xs text-neutral-400">Tipo</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- TOPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">ðŸŒ O que e MCP</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Model Context Protocol (MCP) e um <strong class="text-purple-400">protocolo aberto</strong> que permite
-        conectar LLMs a fontes de dados externas de forma padronizada. Com MCP, Claude pode consultar
-        bancos de dados, chamar APIs, acessar documentacao e muito mais.
-      </p>
-
-      <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center">
-          <span class="mr-2">ðŸ”—</span> Arquitetura MCP
-        </h3>
-        <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 mb-4">
-<pre>â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”     â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”     â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">ðŸ¤–</span> <span class="font-bold text-lg hidden sm:inline">Claude Code 2026</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"> <span class="sm:hidden">T1</span> <span class="hidden sm:inline">Fundamentos</span> </a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"> <span class="sm:hidden">T2</span> <span class="hidden sm:inline">Comandos</span> </a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10"> <span class="sm:hidden">T3</span> <span class="hidden sm:inline">Avancado</span> </a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-purple-400">Inicio</a> <span>/</span> <a href="index.html" class="hover:text-purple-400">Trilha 3</a> <span>/</span> <span class="text-purple-400">Modulo 3.3</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4"> MODULO 3.3 </span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">ðŸ”Œ MCP: Model Context Protocol</h1> <p class="text-lg text-neutral-400 max-w-3xl"> MCP permite que Claude se conecte a fontes de dados externas como bancos de dados, APIs e servicos. Expanda as capacidades do Claude Code muito alem do sistema de arquivos local. </p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-purple-400">6</div> <div class="text-xs text-neutral-400">Topicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-purple-400">50</div> <div class="text-xs text-neutral-400">Minutos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-purple-400">Avancado</div> <div class="text-xs text-neutral-400">Nivel</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-purple-400">Pratico</div> <div class="text-xs text-neutral-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">ðŸŒ O que e MCP</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Model Context Protocol (MCP) e um <strong class="text-purple-400">protocolo aberto</strong> que permite conectar LLMs a fontes de dados externas de forma padronizada. Com MCP, Claude pode consultar bancos de dados, chamar APIs, acessar documentacao e muito mais. </p> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"> <span class="mr-2">ðŸ”—</span> Arquitetura MCP </h3> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 mb-4"> <pre>â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”     â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”     â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
 â”‚   Claude Code   â”‚ â†â†’  â”‚   MCP Server    â”‚ â†â†’  â”‚   Data Source   â”‚
 â”‚   (Cliente)     â”‚     â”‚   (Bridge)      â”‚     â”‚   (DB, API...)  â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜     â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜     â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜</pre>
-        </div>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2">
-            <span class="text-purple-400 mt-1">â€¢</span>
-            <span><strong class="text-white">Cliente:</strong> Claude Code que faz as requisicoes</span>
-          </li>
-          <li class="flex items-start space-x-2">
-            <span class="text-purple-400 mt-1">â€¢</span>
-            <span><strong class="text-white">Server:</strong> Ponte que traduz requisicoes para a fonte de dados</span>
-          </li>
-          <li class="flex items-start space-x-2">
-            <span class="text-purple-400 mt-1">â€¢</span>
-            <span><strong class="text-white">Data Source:</strong> Banco de dados, API, servico externo</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center">
-          <span class="mr-2">ðŸ“Š</span> Servidores MCP Disponiveis
-        </h3>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-          <div class="bg-dark-800 rounded-lg p-3">
-            <span class="text-purple-400 font-bold">PostgreSQL</span>
-            <p class="text-neutral-400 text-xs mt-1">Consultas SQL diretas</p>
-          </div>
-          <div class="bg-dark-800 rounded-lg p-3">
-            <span class="text-purple-400 font-bold">GitHub</span>
-            <p class="text-neutral-400 text-xs mt-1">Issues, PRs, repos</p>
-          </div>
-          <div class="bg-dark-800 rounded-lg p-3">
-            <span class="text-purple-400 font-bold">Slack</span>
-            <p class="text-neutral-400 text-xs mt-1">Mensagens, canais</p>
-          </div>
-          <div class="bg-dark-800 rounded-lg p-3">
-            <span class="text-purple-400 font-bold">Google Drive</span>
-            <p class="text-neutral-400 text-xs mt-1">Docs, Sheets</p>
-          </div>
-          <div class="bg-dark-800 rounded-lg p-3">
-            <span class="text-purple-400 font-bold">Notion</span>
-            <p class="text-neutral-400 text-xs mt-1">Paginas, databases</p>
-          </div>
-          <div class="bg-dark-800 rounded-lg p-3">
-            <span class="text-purple-400 font-bold">Custom</span>
-            <p class="text-neutral-400 text-xs mt-1">Crie o seu!</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TOPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">âš™ï¸ Configurando MCP</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        A forma <strong class="text-purple-400">recomendada</strong> de configurar MCP e via CLI.
-        A configuracao e armazenada em locais diferentes dependendo do escopo.
-      </p>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-          <span class="mr-2">âš ï¸</span> Importante: Localizacao dos Arquivos
-        </h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-dark-600">
-                <th class="text-left py-2 text-neutral-400">Escopo</th>
-                <th class="text-left py-2 text-neutral-400">Arquivo</th>
-                <th class="text-left py-2 text-neutral-400">Uso</th>
-              </tr>
-            </thead>
-            <tbody class="text-neutral-300">
-              <tr class="border-b border-dark-700">
-                <td class="py-2 text-purple-400">local</td>
-                <td class="py-2 font-mono text-xs">~/.claude.json</td>
-                <td class="py-2">Privado, apenas este projeto</td>
-              </tr>
-              <tr class="border-b border-dark-700">
-                <td class="py-2 text-purple-400">project</td>
-                <td class="py-2 font-mono text-xs">.mcp.json</td>
-                <td class="py-2">Compartilhado via Git</td>
-              </tr>
-              <tr>
-                <td class="py-2 text-purple-400">user</td>
-                <td class="py-2 font-mono text-xs">~/.claude.json</td>
-                <td class="py-2">Todos os projetos</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-white mb-4">Metodo 1: Via CLI (Recomendado)</h3>
-        <div class="space-y-4">
-          <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 overflow-x-auto">
-<pre><span class="text-purple-400"># Adicionar servidor HTTP remoto</span>
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜     â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜     â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜</pre> </div> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"> <span class="text-purple-400 mt-1">â€¢</span> <span><strong class="text-white">Cliente:</strong> Claude Code que faz as requisicoes</span> </li> <li class="flex items-start space-x-2"> <span class="text-purple-400 mt-1">â€¢</span> <span><strong class="text-white">Server:</strong> Ponte que traduz requisicoes para a fonte de dados</span> </li> <li class="flex items-start space-x-2"> <span class="text-purple-400 mt-1">â€¢</span> <span><strong class="text-white">Data Source:</strong> Banco de dados, API, servico externo</span> </li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"> <span class="mr-2">ðŸ“Š</span> Servidores MCP Disponiveis </h3> <div class="grid grid-cols-2 md:grid-cols-3 gap-4"> <div class="bg-dark-800 rounded-lg p-3"> <span class="text-purple-400 font-bold">PostgreSQL</span> <p class="text-neutral-400 text-xs mt-1">Consultas SQL diretas</p> </div> <div class="bg-dark-800 rounded-lg p-3"> <span class="text-purple-400 font-bold">GitHub</span> <p class="text-neutral-400 text-xs mt-1">Issues, PRs, repos</p> </div> <div class="bg-dark-800 rounded-lg p-3"> <span class="text-purple-400 font-bold">Slack</span> <p class="text-neutral-400 text-xs mt-1">Mensagens, canais</p> </div> <div class="bg-dark-800 rounded-lg p-3"> <span class="text-purple-400 font-bold">Google Drive</span> <p class="text-neutral-400 text-xs mt-1">Docs, Sheets</p> </div> <div class="bg-dark-800 rounded-lg p-3"> <span class="text-purple-400 font-bold">Notion</span> <p class="text-neutral-400 text-xs mt-1">Paginas, databases</p> </div> <div class="bg-dark-800 rounded-lg p-3"> <span class="text-purple-400 font-bold">Custom</span> <p class="text-neutral-400 text-xs mt-1">Crie o seu!</p> </div> </div> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">âš™ï¸ Configurando MCP</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> A forma <strong class="text-purple-400">recomendada</strong> de configurar MCP e via CLI. A configuracao e armazenada em locais diferentes dependendo do escopo. </p> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">âš ï¸</span> Importante: Localizacao dos Arquivos </h3> <div class="overflow-x-auto"> <table class="w-full text-sm"> <thead> <tr class="border-b border-dark-600"> <th class="text-left py-2 text-neutral-400">Escopo</th> <th class="text-left py-2 text-neutral-400">Arquivo</th> <th class="text-left py-2 text-neutral-400">Uso</th> </tr> </thead> <tbody class="text-neutral-300"> <tr class="border-b border-dark-700"> <td class="py-2 text-purple-400">local</td> <td class="py-2 font-mono text-xs">~/.claude.json</td> <td class="py-2">Privado, apenas este projeto</td> </tr> <tr class="border-b border-dark-700"> <td class="py-2 text-purple-400">project</td> <td class="py-2 font-mono text-xs">.mcp.json</td> <td class="py-2">Compartilhado via Git</td> </tr> <tr> <td class="py-2 text-purple-400">user</td> <td class="py-2 font-mono text-xs">~/.claude.json</td> <td class="py-2">Todos os projetos</td> </tr> </tbody> </table> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-white mb-4">Metodo 1: Via CLI (Recomendado)</h3> <div class="space-y-4"> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 overflow-x-auto"> <pre><span class="text-purple-400"># Adicionar servidor HTTP remoto</span>
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/
 
 <span class="text-purple-400"># Adicionar servidor stdio local</span>
@@ -286,16 +56,7 @@ claude mcp list
 claude mcp remove github
 
 <span class="text-purple-400"># Ver status dentro do Claude Code</span>
-/mcp</pre>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-white mb-4">Metodo 2: Arquivo .mcp.json (Projeto)</h3>
-        <p class="text-neutral-400 text-sm mb-3">Para compartilhar com a equipe via Git, crie <code class="bg-dark-700 px-1 rounded">.mcp.json</code> na raiz do projeto:</p>
-        <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 overflow-x-auto">
-<pre>{
+/mcp</pre> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-white mb-4">Metodo 2: Arquivo .mcp.json (Projeto)</h3> <p class="text-neutral-400 text-sm mb-3">Para compartilhar com a equipe via Git, crie <code class="bg-dark-700 px-1 rounded">.mcp.json</code> na raiz do projeto:</p> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 overflow-x-auto"> <pre>{
   "mcpServers": {
     <span class="text-purple-400">"sentry"</span>: {
       "type": "http",
@@ -310,58 +71,8 @@ claude mcp remove github
       }
     }
   }
-}</pre>
-        </div>
-        <p class="text-neutral-400 text-sm mt-3">Use <code class="bg-dark-700 px-1 rounded">${VAR}</code> para variaveis de ambiente.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl p-4 border border-dark-600">
-          <h4 class="font-semibold text-purple-400 mb-2">--scope local</h4>
-          <p class="text-neutral-400 text-xs">Padrao. Privado, apenas este projeto.</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl p-4 border border-dark-600">
-          <h4 class="font-semibold text-purple-400 mb-2">--scope project</h4>
-          <p class="text-neutral-400 text-xs">Salva em .mcp.json para compartilhar.</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl p-4 border border-dark-600">
-          <h4 class="font-semibold text-purple-400 mb-2">--scope user</h4>
-          <p class="text-neutral-400 text-xs">Disponivel em todos os projetos.</p>
-        </div>
-      </div>
-
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center">
-          <span class="mr-2">âš ï¸</span> Seguranca
-        </h3>
-        <p class="text-neutral-300">
-          Nunca commite credenciais no .mcp.json! Use variaveis de ambiente com <code class="bg-dark-700 px-1 rounded">${VAR}</code>.
-          Tokens sao armazenados de forma segura pelo Claude Code.
-        </p>
-      </div>
-    </section>
-
-    <!-- TOPICO 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">ðŸ—„ï¸ MCP com PostgreSQL</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        O servidor MCP para PostgreSQL permite que Claude <strong class="text-purple-400">execute queries SQL</strong>
-        diretamente no seu banco de dados. Ideal para analise de dados, debugging e geracao de relatorios.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-white mb-4">Configuracao via CLI (Recomendado)</h3>
-        <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-purple-400 overflow-x-auto">
-<pre>claude mcp add --transport stdio db -- npx -y @bytebase/dbhub \
-  --dsn "postgresql://readonly:pass@localhost:5432/analytics"</pre>
-        </div>
-        <p class="text-neutral-400 text-sm mt-3">Ou via .mcp.json:</p>
-        <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 overflow-x-auto mt-2">
-<pre>{
+}</pre> </div> <p class="text-neutral-400 text-sm mt-3">Use <code class="bg-dark-700 px-1 rounded">${VAR}</code> para variaveis de ambiente.</p> </div> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl p-4 border border-dark-600"> <h4 class="font-semibold text-purple-400 mb-2">--scope local</h4> <p class="text-neutral-400 text-xs">Padrao. Privado, apenas este projeto.</p> </div> <div class="bg-dark-800 rounded-xl p-4 border border-dark-600"> <h4 class="font-semibold text-purple-400 mb-2">--scope project</h4> <p class="text-neutral-400 text-xs">Salva em .mcp.json para compartilhar.</p> </div> <div class="bg-dark-800 rounded-xl p-4 border border-dark-600"> <h4 class="font-semibold text-purple-400 mb-2">--scope user</h4> <p class="text-neutral-400 text-xs">Disponivel em todos os projetos.</p> </div> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"> <span class="mr-2">âš ï¸</span> Seguranca </h3> <p class="text-neutral-300"> Nunca commite credenciais no .mcp.json! Use variaveis de ambiente com <code class="bg-dark-700 px-1 rounded">${VAR}</code>. Tokens sao armazenados de forma segura pelo Claude Code. </p> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">ðŸ—„ï¸ MCP com PostgreSQL</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O servidor MCP para PostgreSQL permite que Claude <strong class="text-purple-400">execute queries SQL</strong> diretamente no seu banco de dados. Ideal para analise de dados, debugging e geracao de relatorios. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-white mb-4">Configuracao via CLI (Recomendado)</h3> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-purple-400 overflow-x-auto"> <pre>claude mcp add --transport stdio db -- npx -y @bytebase/dbhub \
+  --dsn "postgresql://readonly:pass@localhost:5432/analytics"</pre> </div> <p class="text-neutral-400 text-sm mt-3">Ou via .mcp.json:</p> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 overflow-x-auto mt-2"> <pre>{
   "mcpServers": {
     "db": {
       "type": "stdio",
@@ -372,128 +83,12 @@ claude mcp remove github
       }
     }
   }
-}</pre>
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-purple-400 mb-4">Exemplo de Uso</h3>
-        <div class="space-y-4">
-          <div class="bg-dark-900 rounded-lg p-4">
-            <p class="text-neutral-400 text-sm mb-2">Voce pergunta:</p>
-            <p class="text-white">"Quantos usuarios se cadastraram no ultimo mes?"</p>
-          </div>
-          <div class="bg-dark-900 rounded-lg p-4">
-            <p class="text-neutral-400 text-sm mb-2">Claude executa:</p>
-            <p class="text-purple-400 font-mono text-sm">SELECT COUNT(*) FROM users WHERE created_at > NOW() - INTERVAL '1 month';</p>
-          </div>
-          <div class="bg-dark-900 rounded-lg p-4">
-            <p class="text-neutral-400 text-sm mb-2">Claude responde:</p>
-            <p class="text-white">"Foram 1.247 novos cadastros no ultimo mes. Isso representa um aumento de 23% em relacao ao mes anterior."</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">âœ“ Casos de Uso</h4>
-          <ul class="space-y-2 text-neutral-300 text-sm">
-            <li>â€¢ Analise exploratoria de dados</li>
-            <li>â€¢ Geracao de relatorios</li>
-            <li>â€¢ Debug de problemas de dados</li>
-            <li>â€¢ Validacao de migracoes</li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">âœ— Cuidados</h4>
-          <ul class="space-y-2 text-neutral-300 text-sm">
-            <li>â€¢ Use usuario read-only quando possivel</li>
-            <li>â€¢ Cuidado com queries pesadas</li>
-            <li>â€¢ Nao exponha dados sensiveis</li>
-            <li>â€¢ Monitore uso de recursos</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- TOPICO 4 -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">ðŸ™ MCP com GitHub</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Conecte Claude ao GitHub para <strong class="text-purple-400">gerenciar issues, analisar PRs</strong>
-        e interagir com repositorios sem sair do terminal.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-white mb-4">Configuracao via CLI</h3>
-        <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-purple-400 overflow-x-auto">
-<pre><span class="text-neutral-400"># GitHub usa servidor HTTP remoto com OAuth</span>
+}</pre> </div> </div> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4">Exemplo de Uso</h3> <div class="space-y-4"> <div class="bg-dark-900 rounded-lg p-4"> <p class="text-neutral-400 text-sm mb-2">Voce pergunta:</p> <p class="text-white">"Quantos usuarios se cadastraram no ultimo mes?"</p> </div> <div class="bg-dark-900 rounded-lg p-4"> <p class="text-neutral-400 text-sm mb-2">Claude executa:</p> <p class="text-purple-400 font-mono text-sm">SELECT COUNT(*) FROM users WHERE created_at > NOW() - INTERVAL '1 month';</p> </div> <div class="bg-dark-900 rounded-lg p-4"> <p class="text-neutral-400 text-sm mb-2">Claude responde:</p> <p class="text-white">"Foram 1.247 novos cadastros no ultimo mes. Isso representa um aumento de 23% em relacao ao mes anterior."</p> </div> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">âœ“ Casos de Uso</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>â€¢ Analise exploratoria de dados</li> <li>â€¢ Geracao de relatorios</li> <li>â€¢ Debug de problemas de dados</li> <li>â€¢ Validacao de migracoes</li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">âœ— Cuidados</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>â€¢ Use usuario read-only quando possivel</li> <li>â€¢ Cuidado com queries pesadas</li> <li>â€¢ Nao exponha dados sensiveis</li> <li>â€¢ Monitore uso de recursos</li> </ul> </div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">ðŸ™ MCP com GitHub</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Conecte Claude ao GitHub para <strong class="text-purple-400">gerenciar issues, analisar PRs</strong> e interagir com repositorios sem sair do terminal. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-white mb-4">Configuracao via CLI</h3> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-purple-400 overflow-x-auto"> <pre><span class="text-neutral-400"># GitHub usa servidor HTTP remoto com OAuth</span>
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/
 
 <span class="text-neutral-400"># Depois, autentique dentro do Claude Code:</span>
 /mcp
-<span class="text-neutral-400"># Selecione "Authenticate" para GitHub</span></pre>
-        </div>
-        <p class="text-neutral-400 text-sm mt-3">A autenticacao e feita via OAuth - nao precisa de token manual!</p>
-      </div>
-
-      <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-purple-400 mb-4">Operacoes Disponiveis</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <h4 class="text-white font-semibold mb-2">Issues</h4>
-            <ul class="space-y-1 text-neutral-300 text-sm">
-              <li>â€¢ Listar issues abertas</li>
-              <li>â€¢ Criar nova issue</li>
-              <li>â€¢ Comentar em issue</li>
-              <li>â€¢ Fechar/reabrir issue</li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="text-white font-semibold mb-2">Pull Requests</h4>
-            <ul class="space-y-1 text-neutral-300 text-sm">
-              <li>â€¢ Listar PRs pendentes</li>
-              <li>â€¢ Ver diff de PR</li>
-              <li>â€¢ Adicionar review</li>
-              <li>â€¢ Aprovar/solicitar mudancas</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-          <span class="mr-2">ðŸ’¡</span> Exemplo Pratico
-        </h3>
-        <p class="text-neutral-300 mb-3">
-          "Liste as 5 issues mais antigas do repositorio e sugira quais devem ser fechadas como stale"
-        </p>
-        <p class="text-neutral-400 text-sm">
-          Claude usara o MCP GitHub para buscar issues, analisar idade e atividade, e dar recomendacoes.
-        </p>
-      </div>
-    </section>
-
-    <!-- TOPICO 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">ðŸ› ï¸ Criando seu MCP Server</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Voce pode criar <strong class="text-purple-400">servidores MCP customizados</strong> para
-        conectar Claude a qualquer fonte de dados da sua empresa.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-white mb-4">Estrutura Basica (TypeScript)</h3>
-        <div class="bg-dark-900 rounded-lg p-4 font-mono text-xs text-neutral-300 overflow-x-auto">
-<pre>import { Server } from "@modelcontextprotocol/sdk/server";
+<span class="text-neutral-400"># Selecione "Authenticate" para GitHub</span></pre> </div> <p class="text-neutral-400 text-sm mt-3">A autenticacao e feita via OAuth - nao precisa de token manual!</p> </div> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4">Operacoes Disponiveis</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div> <h4 class="text-white font-semibold mb-2">Issues</h4> <ul class="space-y-1 text-neutral-300 text-sm"> <li>â€¢ Listar issues abertas</li> <li>â€¢ Criar nova issue</li> <li>â€¢ Comentar em issue</li> <li>â€¢ Fechar/reabrir issue</li> </ul> </div> <div> <h4 class="text-white font-semibold mb-2">Pull Requests</h4> <ul class="space-y-1 text-neutral-300 text-sm"> <li>â€¢ Listar PRs pendentes</li> <li>â€¢ Ver diff de PR</li> <li>â€¢ Adicionar review</li> <li>â€¢ Aprovar/solicitar mudancas</li> </ul> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">ðŸ’¡</span> Exemplo Pratico </h3> <p class="text-neutral-300 mb-3"> "Liste as 5 issues mais antigas do repositorio e sugira quais devem ser fechadas como stale" </p> <p class="text-neutral-400 text-sm"> Claude usara o MCP GitHub para buscar issues, analisar idade e atividade, e dar recomendacoes. </p> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">ðŸ› ï¸ Criando seu MCP Server</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Voce pode criar <strong class="text-purple-400">servidores MCP customizados</strong> para conectar Claude a qualquer fonte de dados da sua empresa. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-white mb-4">Estrutura Basica (TypeScript)</h3> <div class="bg-dark-900 rounded-lg p-4 font-mono text-xs text-neutral-300 overflow-x-auto"> <pre>import { Server } from "@modelcontextprotocol/sdk/server";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio";
 
 const server = new Server({
@@ -526,208 +121,7 @@ server.setRequestHandler("tools/call", async (request) => {
 
 <span class="text-purple-400">// Iniciar servidor</span>
 const transport = new StdioServerTransport();
-server.connect(transport);</pre>
-        </div>
-      </div>
-
-      <div class="space-y-4 mb-6">
-        <div class="bg-dark-800 rounded-xl p-6 border border-dark-600">
-          <h4 class="font-semibold text-white mb-2">1. Instalar SDK</h4>
-          <div class="bg-dark-900 rounded-lg p-3 font-mono text-sm text-purple-400">
-            npm install @modelcontextprotocol/sdk
-          </div>
-        </div>
-
-        <div class="bg-dark-800 rounded-xl p-6 border border-dark-600">
-          <h4 class="font-semibold text-white mb-2">2. Implementar handlers</h4>
-          <p class="text-neutral-400 text-sm">Defina tools/list para listar capacidades e tools/call para executar</p>
-        </div>
-
-        <div class="bg-dark-800 rounded-xl p-6 border border-dark-600">
-          <h4 class="font-semibold text-white mb-2">3. Registrar via CLI</h4>
-          <div class="bg-dark-900 rounded-lg p-3 font-mono text-sm text-purple-400">
-            claude mcp add --transport stdio meu-servidor -- node ./mcp-server.js
-          </div>
-          <p class="text-neutral-400 text-sm mt-2">Ou adicione em .mcp.json para compartilhar com a equipe.</p>
-        </div>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4">Casos de Uso Empresariais</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li>â€¢ <strong class="text-white">CRM interno:</strong> Claude consulta dados de clientes</li>
-          <li>â€¢ <strong class="text-white">Sistema de tickets:</strong> Gerenciar suporte via Claude</li>
-          <li>â€¢ <strong class="text-white">Analytics:</strong> Queries em data warehouse</li>
-          <li>â€¢ <strong class="text-white">Documentacao:</strong> Buscar em Confluence/Wiki interno</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- TOPICO 6 -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">ðŸ” Seguranca e Boas Praticas</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        MCP da a Claude acesso a dados sensiveis. <strong class="text-purple-400">Seguranca e fundamental</strong>
-        para evitar vazamentos e acessos indevidos.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">âœ“ Fazer</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2">
-              <span class="text-emerald-400">âœ“</span>
-              <span>Usar usuarios read-only quando possivel</span>
-            </li>
-            <li class="flex items-start space-x-2">
-              <span class="text-emerald-400">âœ“</span>
-              <span>Rotacionar tokens regularmente</span>
-            </li>
-            <li class="flex items-start space-x-2">
-              <span class="text-emerald-400">âœ“</span>
-              <span>Usar variaveis de ambiente</span>
-            </li>
-            <li class="flex items-start space-x-2">
-              <span class="text-emerald-400">âœ“</span>
-              <span>Limitar escopo de permissoes</span>
-            </li>
-            <li class="flex items-start space-x-2">
-              <span class="text-emerald-400">âœ“</span>
-              <span>Auditar acessos regularmente</span>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">âœ— Evitar</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2">
-              <span class="text-red-400">âœ—</span>
-              <span>Commitar credenciais no Git</span>
-            </li>
-            <li class="flex items-start space-x-2">
-              <span class="text-red-400">âœ—</span>
-              <span>Usar usuario admin do banco</span>
-            </li>
-            <li class="flex items-start space-x-2">
-              <span class="text-red-400">âœ—</span>
-              <span>Expor dados de producao desnecessarios</span>
-            </li>
-            <li class="flex items-start space-x-2">
-              <span class="text-red-400">âœ—</span>
-              <span>Ignorar rate limits</span>
-            </li>
-            <li class="flex items-start space-x-2">
-              <span class="text-red-400">âœ—</span>
-              <span>Compartilhar mcp.json pessoal</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6">
-        <h3 class="text-lg font-semibold text-purple-400 mb-4">Checklist de Seguranca</h3>
-        <div class="space-y-2 text-neutral-300">
-          <label class="flex items-center space-x-3">
-            <input type="checkbox" class="w-4 h-4 rounded">
-            <span>mcp.json adicionado ao .gitignore</span>
-          </label>
-          <label class="flex items-center space-x-3">
-            <input type="checkbox" class="w-4 h-4 rounded">
-            <span>Credenciais em variaveis de ambiente</span>
-          </label>
-          <label class="flex items-center space-x-3">
-            <input type="checkbox" class="w-4 h-4 rounded">
-            <span>Usuarios com permissao minima necessaria</span>
-          </label>
-          <label class="flex items-center space-x-3">
-            <input type="checkbox" class="w-4 h-4 rounded">
-            <span>Tokens com data de expiracao</span>
-          </label>
-          <label class="flex items-center space-x-3">
-            <input type="checkbox" class="w-4 h-4 rounded">
-            <span>Logs de acesso habilitados</span>
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center">
-          <span class="mr-3">ðŸ“‹</span> Resumo do Modulo
-        </h2>
-
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3">
-            <span class="text-purple-400 mt-1">âœ“</span>
-            <div>
-              <strong class="text-white">MCP conecta Claude a dados externos</strong>
-              <span class="text-neutral-400"> - bancos, APIs, servicos</span>
-            </div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-purple-400 mt-1">âœ“</span>
-            <div>
-              <strong class="text-white">Configure via CLI ou .mcp.json</strong>
-              <span class="text-neutral-400"> - claude mcp add ou arquivo para equipe</span>
-            </div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-purple-400 mt-1">âœ“</span>
-            <div>
-              <strong class="text-white">Servidores pre-construidos</strong>
-              <span class="text-neutral-400"> - PostgreSQL, GitHub, Slack e mais</span>
-            </div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-purple-400 mt-1">âœ“</span>
-            <div>
-              <strong class="text-white">Crie servers customizados</strong>
-              <span class="text-neutral-400"> - conecte qualquer sistema interno</span>
-            </div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-purple-400 mt-1">âœ“</span>
-            <div>
-              <strong class="text-white">Seguranca e critica</strong>
-              <span class="text-neutral-400"> - usuarios read-only, tokens rotativos</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-purple-400 mb-2">Proximo Modulo:</h3>
-          <p class="text-neutral-300">3.4 - Hooks: Automacao de Eventos - execute codigo em resposta a acoes do Claude</p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="modulo-3-2.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">
-            â† Modulo Anterior
-          </a>
-          <a href="modulo-3-4.html" class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors">
-            Proximo Modulo â†’
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>Claude Code 2026 - Curso criado por <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <!-- SCRIPTS -->
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+server.connect(transport);</pre> </div> </div> <div class="space-y-4 mb-6"> <div class="bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">1. Instalar SDK</h4> <div class="bg-dark-900 rounded-lg p-3 font-mono text-sm text-purple-400"> npm install @modelcontextprotocol/sdk </div> </div> <div class="bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">2. Implementar handlers</h4> <p class="text-neutral-400 text-sm">Defina tools/list para listar capacidades e tools/call para executar</p> </div> <div class="bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">3. Registrar via CLI</h4> <div class="bg-dark-900 rounded-lg p-3 font-mono text-sm text-purple-400"> claude mcp add --transport stdio meu-servidor -- node ./mcp-server.js </div> <p class="text-neutral-400 text-sm mt-2">Ou adicione em .mcp.json para compartilhar com a equipe.</p> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">Casos de Uso Empresariais</h3> <ul class="space-y-2 text-neutral-300"> <li>â€¢ <strong class="text-white">CRM interno:</strong> Claude consulta dados de clientes</li> <li>â€¢ <strong class="text-white">Sistema de tickets:</strong> Gerenciar suporte via Claude</li> <li>â€¢ <strong class="text-white">Analytics:</strong> Queries em data warehouse</li> <li>â€¢ <strong class="text-white">Documentacao:</strong> Buscar em Confluence/Wiki interno</li> </ul> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">ðŸ” Seguranca e Boas Praticas</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> MCP da a Claude acesso a dados sensiveis. <strong class="text-purple-400">Seguranca e fundamental</strong> para evitar vazamentos e acessos indevidos. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">âœ“ Fazer</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"> <span class="text-emerald-400">âœ“</span> <span>Usar usuarios read-only quando possivel</span> </li> <li class="flex items-start space-x-2"> <span class="text-emerald-400">âœ“</span> <span>Rotacionar tokens regularmente</span> </li> <li class="flex items-start space-x-2"> <span class="text-emerald-400">âœ“</span> <span>Usar variaveis de ambiente</span> </li> <li class="flex items-start space-x-2"> <span class="text-emerald-400">âœ“</span> <span>Limitar escopo de permissoes</span> </li> <li class="flex items-start space-x-2"> <span class="text-emerald-400">âœ“</span> <span>Auditar acessos regularmente</span> </li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">âœ— Evitar</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"> <span class="text-red-400">âœ—</span> <span>Commitar credenciais no Git</span> </li> <li class="flex items-start space-x-2"> <span class="text-red-400">âœ—</span> <span>Usar usuario admin do banco</span> </li> <li class="flex items-start space-x-2"> <span class="text-red-400">âœ—</span> <span>Expor dados de producao desnecessarios</span> </li> <li class="flex items-start space-x-2"> <span class="text-red-400">âœ—</span> <span>Ignorar rate limits</span> </li> <li class="flex items-start space-x-2"> <span class="text-red-400">âœ—</span> <span>Compartilhar mcp.json pessoal</span> </li> </ul> </div> </div> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4">Checklist de Seguranca</h3> <div class="space-y-2 text-neutral-300"> <label class="flex items-center space-x-3"> <input type="checkbox" class="w-4 h-4 rounded"> <span>mcp.json adicionado ao .gitignore</span> </label> <label class="flex items-center space-x-3"> <input type="checkbox" class="w-4 h-4 rounded"> <span>Credenciais em variaveis de ambiente</span> </label> <label class="flex items-center space-x-3"> <input type="checkbox" class="w-4 h-4 rounded"> <span>Usuarios com permissao minima necessaria</span> </label> <label class="flex items-center space-x-3"> <input type="checkbox" class="w-4 h-4 rounded"> <span>Tokens com data de expiracao</span> </label> <label class="flex items-center space-x-3"> <input type="checkbox" class="w-4 h-4 rounded"> <span>Logs de acesso habilitados</span> </label> </div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"> <span class="mr-3">ðŸ“‹</span> Resumo do Modulo </h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"> <span class="text-purple-400 mt-1">âœ“</span> <div> <strong class="text-white">MCP conecta Claude a dados externos</strong> <span class="text-neutral-400"> - bancos, APIs, servicos</span> </div> </div> <div class="flex items-start space-x-3"> <span class="text-purple-400 mt-1">âœ“</span> <div> <strong class="text-white">Configure via CLI ou .mcp.json</strong> <span class="text-neutral-400"> - claude mcp add ou arquivo para equipe</span> </div> </div> <div class="flex items-start space-x-3"> <span class="text-purple-400 mt-1">âœ“</span> <div> <strong class="text-white">Servidores pre-construidos</strong> <span class="text-neutral-400"> - PostgreSQL, GitHub, Slack e mais</span> </div> </div> <div class="flex items-start space-x-3"> <span class="text-purple-400 mt-1">âœ“</span> <div> <strong class="text-white">Crie servers customizados</strong> <span class="text-neutral-400"> - conecte qualquer sistema interno</span> </div> </div> <div class="flex items-start space-x-3"> <span class="text-purple-400 mt-1">âœ“</span> <div> <strong class="text-white">Seguranca e critica</strong> <span class="text-neutral-400"> - usuarios read-only, tokens rotativos</span> </div> </div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-purple-400 mb-2">Proximo Modulo:</h3> <p class="text-neutral-300">3.4 - Hooks: Automacao de Eventos - execute codigo em resposta a acoes do Claude</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="modulo-3-2.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors"> â† Modulo Anterior </a> <a href="modulo-3-4.html" class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors"> Proximo Modulo â†’ </a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Claude Code 2026 - Curso criado por <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -744,8 +138,45 @@ server.connect(transport);</pre>
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
