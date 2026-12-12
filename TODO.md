@@ -12,9 +12,9 @@
 | T1 | Fundamentos | Emerald | 8 | âœ… Completa (QA revisado) |
 | T2 | Comandos e Ferramentas | Blue | 8 | âœ… Completa |
 | T3 | Projetos Avancados | Purple | 8 | âœ… Completa |
-| T4 | MiniCurso18 | Amber | 8 | â³ Pendente |
-| T5 | 95CC - Automacao | Teal | 8 | â³ Pendente |
-| T6 | BeginCC - Iniciante | Rose | 8 | â³ Pendente |
+| T4 | MiniCurso18 | Amber | 8 | ⏳ Pendente |
+| T5 | 95CC - Automacao | Teal | 8 | ⏳ Pendente |
+| T6 | BeginCC - Iniciante | Rose | 8 | ⏳ Pendente |
 
 ---
 
@@ -29,7 +29,7 @@
 - [x] curso/trilha1/index.html - Index da trilha (48 topicos expandiveis)
 - [x] curso/trilha1/modulo-1-1.html - Introducao ao Claude Code
 - [x] curso/trilha1/modulo-1-2.html - Arquitetura do Sistema
-- [x] curso/trilha1/modulo-1-3.html - Loop Central: Gather â†’ Act â†’ Verify
+- [x] curso/trilha1/modulo-1-3.html - Loop Central: Gather → Act → Verify
 - [x] curso/trilha1/modulo-1-4.html - Gerenciamento de Contexto
 - [x] curso/trilha1/modulo-1-5.html - Compaction: Dominando a Compressao
 - [x] curso/trilha1/modulo-1-6.html - Sessoes e Persistencia
@@ -58,7 +58,7 @@
 - [x] curso/trilha3/modulo-3-7.html - GitHub Actions e CI/CD
 - [x] curso/trilha3/modulo-3-8.html - Projeto Final: Sistema Completo
 
-### Trilha 4 - MiniCurso18 (Amber) â³
+### Trilha 4 - MiniCurso18 (Amber) ⏳
 **Fonte:** `doc/minicurso18capitulos/` (18 capitulos consolidados)
 - [ ] curso/trilha4/index.html - Index da trilha
 - [ ] curso/trilha4/modulo-4-1.html - Introducao ao Claude Code
@@ -70,7 +70,7 @@
 - [ ] curso/trilha4/modulo-4-7.html - Hooks e Seguranca
 - [ ] curso/trilha4/modulo-4-8.html - Casos Avancados e Futuro
 
-### Trilha 5 - 95CC Automacao (Teal) â³
+### Trilha 5 - 95CC Automacao (Teal) ⏳
 **Fonte:** `doc/95cc/` (WAT framework + deploy)
 - [ ] curso/trilha5/index.html - Index da trilha
 - [ ] curso/trilha5/modulo-5-1.html - Interface e Ambiente
@@ -82,7 +82,7 @@
 - [ ] curso/trilha5/modulo-5-7.html - Deploy no Modal
 - [ ] curso/trilha5/modulo-5-8.html - Workflow Completo
 
-### Trilha 6 - BeginCC Iniciante (Rose) â³
+### Trilha 6 - BeginCC Iniciante (Rose) ⏳
 **Fonte:** `doc/begincc/` (guia para nao-tecnicos)
 - [ ] curso/trilha6/index.html - Index da trilha
 - [ ] curso/trilha6/modulo-6-1.html - Por que Claude Code?
@@ -152,7 +152,7 @@ Correcoes aplicadas:
 5. âœ… QA da Trilha 1
 6. âœ… QA das Trilhas 2 e 3
 
-### Fase 4: Novas Trilhas â³
+### Fase 4: Novas Trilhas ⏳
 7. [ ] Criar diretorios trilha4/, trilha5/, trilha6/
 8. [ ] Criar index.html das 3 novas trilhas
 9. [ ] Criar Trilha 4 - MiniCurso18 (8 modulos)
